@@ -20,7 +20,7 @@ const SETTINGS_KEY = "koeiBrideSettings_v1";
 const PROGRESS_KEY = "koeiBrideProgress_v1";
 const SAVE_NOTICE_KEY = "koeiBrideSaveNoticeSeen_v1";
 const SAVE_SCHEMA_VERSION = 6;
-const GAME_VERSION = "1.3.0";
+const GAME_VERSION = "1.4.0";
 
 const DEFAULT_SETTINGS = { soundOn: true, speedLevel: 3 };
 const SPEED_TABLE = { 1: 90, 2: 65, 3: 45, 4: 25, 5: 10 };
@@ -670,7 +670,7 @@ function hasAvailableActions(command) {
 
 function updateCommandAvailability() {
   const pairs = [["talk",el.cmdTalk],["ask",el.cmdAsk],["look",el.cmdLook],["search",el.cmdSearch],["show",el.cmdShow],["move",el.cmdMove],["evidence",el.cmdEvidence]];
-  const chapterWithSevenCommands = !!(game.flags.chapter2Started || game.flags.chapter3Started);
+  const chapterWithSevenCommands = !!(game.flags.chapter2Started || game.flags.chapter3Started || game.flags.chapter4Started);
   el.game?.classList.toggle("chapter-two-active", chapterWithSevenCommands);
   const ordered = chapterWithSevenCommands ? [el.cmdTalk,el.cmdAsk,el.cmdLook,el.cmdSearch,el.cmdShow,el.cmdMove,el.cmdEvidence] : [el.cmdTalk,el.cmdAsk,el.cmdLook,el.cmdSearch,el.cmdEvidence,el.cmdMove];
   ordered.forEach((button,index)=>{ if(button){ button.style.order=String(index); const n=button.querySelector(".command-no"); if(n)n.textContent=String(index+1); } });
@@ -1769,7 +1769,7 @@ function renderScene(sceneId) {
   clearMessage();
 
   el.game?.classList.remove("title-screen", "chapter-screen", "deduction-screen");
-  el.game?.classList.toggle("chapter-two-active", !!(game.flags.chapter2Started || game.flags.chapter3Started));
+  el.game?.classList.toggle("chapter-two-active", !!(game.flags.chapter2Started || game.flags.chapter3Started || game.flags.chapter4Started));
   el.game?.classList.toggle("chapter-three-active", !!game.flags.chapter3Started);
 
   renderBackground(scene.background);
@@ -1914,7 +1914,7 @@ function getSaveSlotRecords() {
 function formatSaveRecord(record) {
   const data = record.data;
   const flags = data.flags ?? {};
-  const chapter = Number(data.chapter) || (flags.chapter3Started ? 3 : flags.chapter2Started ? 2 : 1);
+  const chapter = Number(data.chapter) || (flags.chapter4Started ? 4 : flags.chapter3Started ? 3 : flags.chapter2Started ? 2 : 1);
   const scene = scenes[data.sceneId];
   const spotLabel = movementMap.spots?.[data.currentSpotId]?.label;
   const location = data.currentLocation || scene?.location || spotLabel || data.currentSpotId || "場所不明";
@@ -2347,7 +2347,8 @@ function loadGame(storageKey = null) {
       saveGame({ slot: "auto", silent: true });
     }
     if (record.source !== "primary") showSimpleMessage("バックアップまたは一時保存からデータを復旧しました。元の保存データも残しています。");
-    console.debug("LOAD SUCCESS", { chapter: game.flags.chapter3Started ? 3 : game.flags.chapter2Started ? 2 : 1, scene: game.sceneId, currentSpotId: game.currentSpotId });
+    console.debug("LOAD SUCCESS", { chapter: game.flags.chapter4Started ? 4 : game.flags.chapter3Started ? 3 : game.flags.chapter2Started ? 2 : 1, scene: game.sceneId, currentSpotId: game.currentSpotId });
+    if (game.flags.chapter4Started) return;
     if (game.flags.chapter3Started && game.flags.chapter3Clear) showChapterThreeEnding();
     else if (game.flags.chapter2Started && game.flags.chapter2Clear && !game.flags.chapter3Started) showChapterTwoEnding();
     else if (game.flags.chapter2Started && game.flags.c2_reported && !game.flags.chapter3Started) showChapterEndPrompt();
