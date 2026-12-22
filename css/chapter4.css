@@ -1,0 +1,11 @@
+/* Isolated chapter four surfaces. Existing chapters retain their original layout. */
+.c4-panel{box-sizing:border-box;width:min(1080px,96vw);max-height:94dvh;overflow:auto;padding:24px;background:#09131eed;border:1px solid #b69a55;border-radius:12px;color:#f3ead5;box-shadow:0 20px 90px #0009;font-size:18px;line-height:1.65}
+.c4-panel h2{font-size:clamp(20px,3vw,32px);margin:0 0 12px}.c4-panel .command-subchoice-button{display:block;width:100%;margin:9px 0;white-space:normal;min-height:46px}
+.c4-tools{display:flex;gap:10px;justify-content:flex-end}.c4-tools .command-subchoice-button{width:auto;font-size:15px;padding:6px 18px}
+.c4-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.c4-image-cell{position:relative;min-width:0;align-self:start}.c4-image-cell img{display:block;width:100%;height:auto;touch-action:pan-y pinch-zoom;user-select:none}.c4-marker{position:absolute;box-sizing:border-box;border:3px solid #ffc856;border-radius:30%;pointer-events:none;box-shadow:0 0 0 1px #0008}.c4-compare-message{min-height:2em;color:#ffe2a0}.c4-zoom{overflow:auto}.c4-zoom img{width:1400px;max-width:none;height:auto}.chapter-four-active .command-button:disabled{opacity:.35;pointer-events:none}
+.game-shell.chapter-four-active #deduction-layer{z-index:35}
+.chapter-four-active .speaker-portrait-wrap:not([hidden]){display:block!important}
+@media(max-width:700px){.c4-panel{padding:14px;max-height:91dvh;font-size:16px}.c4-compare-grid{grid-template-columns:1fr}.c4-tools{position:sticky;top:0;background:#09131e;z-index:4}.c4-panel h2{font-size:22px}}
+/* Late-afternoon light follows story progress, including revisited locations. */
+.game-shell.chapter-four-active.c4-evening #background-image{filter:sepia(.20) saturate(.94) brightness(.84)}
+.c4-image-surface{position:relative;line-height:0}
