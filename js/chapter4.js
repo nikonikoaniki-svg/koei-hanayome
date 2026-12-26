@@ -171,7 +171,7 @@ const specials={
  continue:{lines:[{speaker:'shichijo',text:'……分かりました'}],flags:[]},
  rehire:{lines:[{speaker:'soichiro',text:'七条さん。申し訳ありませんが、もう一度、娘を捜していただけませんか'},{speaker:'shichijo',text:'分かりました'}],flags:['REHIRE']}
 };
-function find(id){return D.actions.find(a=>a.id===id)||specials[id];}
+function find(id){return D.actions.find(a=>a.id===id)||specials[id]||(id==='manager_car'?D.actions.find(a=>a.id==='manager_first'):undefined);}
 function runConversation(id,resume=false){
  const a=find(id);if(!a)return;
  if(!resume)game.flags.c4_dialog={id,index:0};
@@ -182,7 +182,7 @@ function runConversation(id,resume=false){
  const offset=checkpoint.index||0;
  if(a.image)showEvidenceImage(path(a.image));
  const lines=a.lines||[];
- if(id==='intro')renderBackground(path(offset===4?'flashback.webp':'news.svg'));
+ if(id==='intro')renderBackground(offset===4?'images/backgrounds/bg_hikone_port.webp':path('news.svg'));
  startLines(lines.slice(offset),()=>{
   clearEvidenceImage();game.flags.c4_dialog=null;
   (a.flags||[]).forEach(f=>game.flags[flag(f)]=true);derive();
@@ -200,7 +200,7 @@ showNextLine=function(){
   // Slice offset plus current queue index; persist current displayed line, not an unread one.
   if(d.base===undefined)d.base=d.index||0;
   d.index=d.base+game.lineIndex+1;
-  if(d.id==='intro'&&d.index===4)renderBackground(path('flashback.webp'));
+  if(d.id==='intro'&&d.index===4)renderBackground('images/backgrounds/bg_hikone_port.webp');
   saveGame();
  }
  oldNext();

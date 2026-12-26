@@ -104,7 +104,7 @@ window.KOEI_CHAPTER4 = {
       "desc": "建物の前に、区画線の引かれた駐車場がある。",
       "people": [],
       "requires": [
-        "MOR_CAR_INITIAL"
+        "MOR_CAR_DEST"
       ]
     },
     "ENTRANCE": {
@@ -1082,7 +1082,7 @@ window.KOEI_CHAPTER4 = {
       "id": "lake_car",
       "where": "LAKE",
       "command": "ask",
-      "label": "灰色の車について",
+      "label": "この辺りについて",
       "requires": [],
       "flags": [
         "MOR_CAR_INITIAL"
@@ -1090,22 +1090,17 @@ window.KOEI_CHAPTER4 = {
       "lines": [
         {
           "speaker": "shichijo",
-          "text": "この辺りで、灰色のセダンを見かけませんでしたか"
+          "text": "この辺りは、マンションが多いんですね"
         },
         {
           "speaker": "c4Lakeside",
-          "text": "灰色のセダンですか。何台も通りますからねえ"
-        },
-        {
-          "speaker": "shichijo",
-          "text": "左の後ろに大きな擦り傷がある車なんですが"
-        },
-        {
-          "speaker": "c4Lakeside",
-          "text": "ああ、それなら昨日見ましたよ。この辺りでね"
+          "text": "ええ。湖沿いに何棟か建っていますよ"
         }
       ],
-      "target": "c4Lakeside"
+      "target": "c4Lakeside",
+      "notFlags": [
+        "MANAGER_FIRST"
+      ]
     },
     {
       "id": "lake_dest",
@@ -1114,8 +1109,6 @@ window.KOEI_CHAPTER4 = {
       "label": "マンションと車について",
       "requires": [
         "MOR_CAR_INITIAL",
-        "MANSION_VIEW",
-        "MANSION_PARK",
         "MANAGER_FIRST"
       ],
       "flags": [
@@ -1124,19 +1117,27 @@ window.KOEI_CHAPTER4 = {
       "lines": [
         {
           "speaker": "shichijo",
-          "text": "あちらのマンションの駐車場に、先ほどの車が入っていくのを見かけませんでしたか"
+          "text": "この辺りで、左の後ろに擦り傷のある灰色のセダンを見かけませんでしたか"
         },
         {
           "speaker": "c4Lakeside",
-          "text": "ああ、そういえば。あそこの駐車場に入っていったのを見ましたよ"
+          "text": "ああ、そういえば昨日、そんな車を見ましたよ"
         },
         {
           "speaker": "shichijo",
-          "text": "あのマンションですか"
+          "text": "どこに止まったか、分かりますか"
         },
         {
           "speaker": "c4Lakeside",
-          "text": "ええ、そうです"
+          "text": "止まったところまでは見ていません。ただ、あちらへ曲がっていきました"
+        },
+        {
+          "speaker": "shichijo",
+          "text": "車が行った方向には、あのマンションしかないんですか"
+        },
+        {
+          "speaker": "c4Lakeside",
+          "text": "ええ。この先は、あのマンションの駐車場です"
         },
         {
           "speaker": "shichijo",
@@ -1187,40 +1188,17 @@ window.KOEI_CHAPTER4 = {
       "lines": [
         {
           "speaker": "shichijo",
-          "text": "桐生さんのお部屋は、最近使われていますか"
+          "text": "桐生家のお部屋は、最近使われていますか"
         },
         {
           "speaker": "c4Manager",
-          "text": "詳しいことまでは存じませんので……"
+          "text": "すぐには分かりませんので、少し調べさせてくださいね"
         }
       ],
       "target": "c4Manager",
       "notFlags": [
-        "MANAGER_CAR"
+        "MANAGER_FIRST"
       ]
-    },
-    {
-      "id": "manager_car",
-      "where": "ENTRANCE",
-      "command": "ask",
-      "label": "車について",
-      "requires": [
-        "MOR_CAR_DEST"
-      ],
-      "flags": [
-        "MANAGER_CAR"
-      ],
-      "lines": [
-        {
-          "speaker": "shichijo",
-          "text": "昨日、この駐車場に灰色のセダンが入るのを見た方がいます"
-        },
-        {
-          "speaker": "c4Manager",
-          "text": "そうですか"
-        }
-      ],
-      "target": "c4Manager"
     },
     {
       "id": "manager_final",
@@ -1242,24 +1220,25 @@ window.KOEI_CHAPTER4 = {
         "VILLA_ADDRESS",
         "VILLA_BROTHERS",
         "MOR_CAR_DEST",
-        "MANAGER_CAR",
-        "MANSION_PARK"
+        "MANSION_PARK",
+        "MANAGER_FIRST"
       ],
       "flags": [
+        "MANAGER_CAR",
         "MANAGER_FINAL"
       ],
       "lines": [
         {
           "speaker": "shichijo",
-          "text": "桐生さんのお部屋について、何かお分かりになりませんか"
+          "text": "桐生家のお部屋について、何か分かりましたか"
         },
         {
           "speaker": "c4Manager",
-          "text": "桐生さんのところですか。長いこと使われていなかったんですがね……"
+          "text": "調べてみると、最近使われていました"
         },
         {
           "speaker": "c4Manager",
-          "text": "最近、どなたか来られているようですよ"
+          "text": "長いこと使われていなかったお部屋なんですがね……"
         }
       ],
       "target": "c4Manager",
@@ -1514,7 +1493,9 @@ window.KOEI_CHAPTER4 = {
       "command": "talk",
       "label": "湖岸の人",
       "requires": [],
-      "flags": [],
+      "flags": [
+        "MOR_CAR_INITIAL"
+      ],
       "lines": [
         {
           "speaker": "c4Lakeside",
@@ -1748,6 +1729,30 @@ window.KOEI_CHAPTER4 = {
         }
       ],
       "notFlags": []
+    },
+    {
+      "id": "manager_pending",
+      "where": "ENTRANCE",
+      "command": "ask",
+      "label": "桐生家の部屋について",
+      "requires": [
+        "MANAGER_FIRST"
+      ],
+      "notFlags": [
+        "MANSION_PARK"
+      ],
+      "flags": [],
+      "target": "c4Manager",
+      "lines": [
+        {
+          "speaker": "shichijo",
+          "text": "桐生家のお部屋のことは、分かりましたか"
+        },
+        {
+          "speaker": "c4Manager",
+          "text": "ただいま確認しています。もう少しお待ちくださいね"
+        }
+      ]
     }
   ],
   "final": [
@@ -1765,7 +1770,7 @@ window.KOEI_CHAPTER4 = {
     "VILLA_ADDRESS",
     "VILLA_BROTHERS",
     "MOR_CAR_DEST",
-    "MANAGER_CAR",
-    "MANSION_PARK"
+    "MANSION_PARK",
+    "MANAGER_FIRST"
   ]
 };
